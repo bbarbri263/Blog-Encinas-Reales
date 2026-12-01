@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="es">
+	<head>
+	    <meta charset="UTF-8">
+	    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+	    <title>Mi web</title>
+
+	    <style>
+		/* ESTILOS GENERALES */
+		* {
+		    margin: 0;
+		    padding: 0;
+		    box-sizing: border-box;
+		}
+
+		body {
+		    font-family: 'Segoe UI', Arial, sans-serif;
+		    background: linear-gradient(135deg, #e8eaf6, #dce4f5);
+		    color: #333;
+		    line-height: 1.7;
+		    padding: 30px 15px;
+		}
+
+		.contenedor {
+		    max-width: 1050px;
+		    margin: auto;
+		    background: white;
+		    padding: 40px;
+		    border-radius: 18px;
+		    box-shadow: 0 8px 30px rgba(0,0,0,0.10);
+		}
+
+		/* ENCABEZADOS */
+		h1 {
+		    color: #283593;
+		    text-align: center;
+		    font-size: 36px;
+		    margin-bottom: 20px;
+		    padding-bottom: 15px;
+		    border-bottom: 4px solid #7986cb;
+		}
+
+		h2 {
+		    color: #3949ab;
+		    font-size: 27px;
+		    margin: 25px 0 15px;
+		}
+
+		h3, h4, h5, h6 {
+		    color: #5c6bc0;
+		    margin: 12px 0;
+		}
+
+		h3 { font-size: 23px; }
+		h4 { font-size: 21px; }
+		h5 { font-size: 19px; }
+		h6 { font-size: 17px; }
+
+		/* PÁRRAFOS */
+		p {
+		    text-align: justify;
+		    margin: 15px 0;
+		    font-size: 16px;
+		}
+
+		mark {
+		    background: #e8eaf6;
+		    color: #283593;
+		    padding: 3px 6px;
+		    border-radius: 4px;
+		}
+
+		b, strong {
+		    color: #3949ab;
+		}
+
+		abbr {
+		    text-decoration: underline dotted;
+		    cursor: help;
+		}
+
+		/* FRASES DESTACADAS */
+		blockquote {
+		    background: #eef0fa;
+		    border-left: 5px solid #5c6bc0;
+		    padding: 18px 25px;
+		    margin: 25px 0;
+		    color: #3949ab;
+		    font-style: italic;
+		    border-radius: 6px;
+		    font-size: 18px;
+		}
+
+		/* SEPARADORES */
+		hr {
+		    border: none;
+		    height: 2px;
+		    background: linear-gradient(to right, #7986cb, #e8eaf6);
+		    margin: 30px 0;
+		}
+
+		/* IMÁGENES */
+		.imagenes {
+		    text-align: center;
+		    margin: 25px 0;
+		}
+
+		.imagenes img {
+		    max-width: 100%;
+		    height: auto;
+		    border-radius: 14px;
+		    margin: 12px;
+		    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+		    transition: transform 0.3s, box-shadow 0.3s;
+		}
+
+		.imagenes img:hover {
+		    transform: scale(1.03);
+		    box-shadow: 0 8px 20px rgba(0,0,0,0.22);
+		}
+
+		/* ENLACES */
+		a {
+		    color: #3949ab;
+		    font-weight: bold;
+		    text-decoration: none;
+		    transition: color 0.3s;
+		}
+
+		a:hover {
+		    color: #7986cb;
+		    text-decoration: underline;
+		}
+
+		.enlaces {
+		    background: #f3f4fc;
+		    padding: 20px;
+		    border-radius: 10px;
+		    margin-top: 20px;
+		}
+
+		.enlaces a {
+		    display: inline-block;
+		    margin: 7px 0;
+		}
+
+		/* FORMULARIO */
+		form {
+		    background: #f3f4fc;
+		    padding: 25px;
+		    border-radius: 12px;
+		    margin-top: 20px;
+		}
+
+		form div {
+		    margin-bottom: 15px;
+		}
+
+		label {
+		    display: inline-block;
+		    color: #283593;
+		    font-weight: bold;
+		    margin-bottom: 7px;
+		}
+
+		input[type="text"],
+		input[type="email"],
+		input[type="number"],
+		input[type="date"],
+		input[type="mail"],
+		textarea,
+		select {
+		    width: 100%;
+		    padding: 12px;
+		    border: 1px solid #c5cae9;
+		    border-radius: 7px;
+		    font-size: 15px;
+		    background: white;
+		    outline: none;
+		    font-family: inherit;
+		}
+
+		input:focus,
+		textarea:focus,
+		select:focus {
+		    border-color: #5c6bc0;
+		    box-shadow: 0 0 5px rgba(92,107,192,0.3);
+		}
+
+		textarea {
+		    min-height: 100px;
+		    resize: vertical;
+		}
+
+		input[type="radio"],
+		input[type="checkbox"] {
+		    accent-color: #3949ab;
+		    margin-right: 7px;
+		}
+
+		input[type="submit"] {
+		    background: #3949ab;
+		    color: white;
+		    padding: 13px 28px;
+		    border: none;
+		    border-radius: 8px;
+		    font-size: 16px;
+		    font-weight: bold;
+		    cursor: pointer;
+		    transition: background 0.3s, transform 0.2s;
+		}
+
+		input[type="submit"]:hover {
+		    background: #283593;
+		    transform: translateY(-2px);
+		}
+
+		/* LISTAS */
+		.listas {
+		    background: #f3f4fc;
+		    padding: 25px 35px;
+		    border-radius: 12px;
+		}
+
+		ol, ul {
+		    padding-left: 30px;
+		    margin: 12px 0;
+		}
+
+		li {
+		    padding: 5px;
+		}
+
+		li::marker {
+		    color: #5c6bc0;
+		    font-weight: bold;
+		}
+
+		/* TABLAS */
+		table {
+		    width: 100%;
+		    border-collapse: collapse;
+		    margin: 25px 0;
+		    border-radius: 10px;
+		    overflow: hidden;
+		    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+		}
+
+		thead {
+		    background: #3949ab;
+		    color: white;
+		}
+
+		th, td {
+		    padding: 15px;
+		    text-align: center;
+		    border-bottom: 1px solid #e0e0e0;
+		}
+
+		tbody tr:nth-child(even) {
+		    background: #f0f1fa;
+		}
+
+		tbody tr:hover {
+		    background: #e3e5f5;
+		}
+
+		/* DISEÑO PARA MÓVILES */
+		@media (max-width: 600px) {
+		    body {
+		        padding: 10px;
+		    }
+
+		    .contenedor {
+		        padding: 20px;
+		    }
+
+		    h1 {
+		        font-size: 27px;
+		    }
+
+		    h2 {
+		        font-size: 23px;
+		    }
+
+		    h3 {
+		        font-size: 20px;
+		    }
+
+		    p {
+		        font-size: 15px;
+		    }
+
+		    th, td {
+		        padding: 10px 5px;
+		        font-size: 14px;
+		    }
+		}
+
+	    </style>
+	</head>
+
+	<body>
+
+	<div class="contenedor">
+
+	    <!-- Estos son los encabezados -->
+	    <h1>La primera web de 2º de Bach</h1>
+	    <h2>La primera web de 2º de Bach</h2>
+	    <h3>Estamos de fiesta con Jesús</h3>
+	    <h4>Ultra de Betis soy, quiero verte ganar</h4>
+	    <h5>Juan José es del Barcelona</h5>
+	    <h6>Me gusta el potaje de lentejas</h6>
+
+	    <hr>
+
+	    <!-- Esto son los párrafos con el formato -->
+	    <h2>Párrafos y formatos de texto</h2>
+
+	    <p>Esto es un párrafo</p>
+
+	    <p><mark>Encinas Reales</mark> es una <b>villa muy bella</b>, con <strong>gentes</strong> de todas las maneras. Lorem ipsum dolor sit amet consectetur adipiscing elit torquent tempus, gravida et faucibus facilisi condimentum feugiat sem ornare eget inceptos, hendrerit massa tortor sed himenaeos fames ante in. <i>Sagittis iaculis praesent ac inceptos lacinia arcu,</i> in sociosqu est volutpat mattis id parturient, dictumst natoque sollicitudin aliquet a. Mus suscipit parturient mollis enim himenaeos proin taciti donec sem dapibus, mauris torquent pellentesque justo scelerisque penatibus purus orci.</p>
+
+	    <p>Aprendiendo <abbr title="Hipertext Markup Languaje">HTML</abbr></p>
+
+	    <blockquote>
+		"Gaudeamus igitue ivunes dum sums"
+	    </blockquote>
+
+	    <p>Lorem ipsum, dolor sit amet</p>
+
+	    <hr>
+
+	    <!-- Esto son imágenes -->
+	    <h2>Imágenes</h2>
+
+	    <div class="imagenes">
+
+		<img src="Oso.jpg" alt="Osito guapo" width="500">
+
+		<a href="https://humorcillet.com/2025/11/26/anotop-at/" target="_blank">
+		    <img src="https://humorcillet.com/wp-content/uploads/2025/11/g6slsj-xsas7pyd.jpg" alt="Feijoó" width="650">
+		</a>
+
+	    </div>
+
+	    <hr>
+
+	    <!-- Esto es un enlace -->
+	    <h2>Enlaces</h2>
+
+	    <div class="enlaces">
+
+		<a href="https://www.netflix.com/es" target="_blank">Ir a Netflix</a>
+		<br>
+
+		<a href="Oso.jpg">Clic aquí para ver al oso</a>
+		<br>
+
+		<a href="https://humorcillet.com/wp-content/uploads/2025/11/g6slsj-xsas7pyd.jpg">Clic aquí para ver a Feijoó</a>
+
+	    </div>
+
+	    <hr>
+
+	    <!-- Esto es un formulario -->
+	    <h2>Formulario</h2>
+
+	    <form action="">
+
+		<div>
+		    <label>Nombre</label>
+		    <input type="text" name="Nombre" placeholder="Introcuce tu nombre">
+		</div>
+
+		<div>
+		    <label>Apellido</label>
+		    <input type="text" name="Apellido" placeholder="Introduce tu apellido">
+		</div>
+
+		<div>
+		    <label>Correo</label>
+		    <input type="email" name="Correo">
+		</div>
+
+		<div>
+		    <label>Escribe tu mensaje</label>
+		    <textarea name="Mensaje">Mensaje</textarea>
+		</div>
+
+		<div>
+		    <label>Género</label>
+		    <select name="Género">
+		        <option value="Masculino">Masculino</option>
+		        <option value="Femenino">Femenino</option>
+		        <option value="None">Prefiero no decirlo</option>
+		    </select>
+		</div>
+
+		<div>
+		    <label>Género</label>
+		    <br>
+
+		    <input type="radio" name="Género" value="Masculino"> Masculino
+		    <br>
+
+		    <input type="radio" name="Género" value="Femenino"> Femenino
+		    <br>
+
+		    <input type="radio" name="Género" value="Prefiero no decirlo"> Prefiero no decirlo
+		    <br>
+		</div>
+
+		<div>
+		    <label>Edad</label>
+		    <input type="number" name="Edad">
+		</div>
+
+		<div>
+		    <label>Cumpleaños</label>
+		    <input type="date" name="Cumple">
+		</div>
+
+		<div>
+		    <label>Bici</label>
+		    <input type="checkbox" name="Vehículo">
+		</div>
+
+		<div>
+		    <label>Coche</label>
+		    <input type="checkbox" name="Vehículo">
+		</div>
+
+		<div>
+		    <input type="submit" value="Enviar formulario">
+		</div>
+
+	    </form>
+
+	    <hr>
+
+	    <!-- LISTAS -->
+	    <h2>Listas</h2>
+
+	    <div class="listas">
+
+		<label>Lista del Balón de Oro</label>
+
+		<ol>
+		    <li>Kane</li>
+		    <li>Mbappé</li>
+		    <li>Lamine</li>
+		    <li>Rodri</li>
+		</ol>
+
+		<br>
+
+		<label>Balón de Oro del Bernuy, candidatos:</label>
+
+		<ul>
+		    <li>Teresa
+		        <ul>
+		            <li>La reina de España</li>
+		        </ul>
+		    </li>
+		    <li>Baldomero</li>
+		    <li>Sergio</li>
+		    <li>Rafa</li>
+		</ul>
+
+	    </div>
+
+	    <hr>
+
+	    <!-- TABLAS -->
+	    <h2>Tabla de datos</h2>
+
+	    <table>
+
+		<thead>
+		    <tr>
+		        <th>Nombre</th>
+		        <th>Teléfono</th>
+		        <th>Edad</th>
+		    </tr>
+		</thead>
+
+		<tbody>
+		    <tr>
+		        <td>Tom Cruise</td>
+		        <td>222333444</td>
+		        <td>100</td>
+		    </tr>
+
+		    <tr>
+		        <td>Carmen Sevilla</td>
+		        <td>777888999</td>
+		        <td>500</td>
+		    </tr>
+		</tbody>
+
+	    </table>
+
+	</div>
+
+	</body>
+</html>
+
